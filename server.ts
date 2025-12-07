@@ -1,8 +1,6 @@
-/* const fastify = require('fastify')
-const crypto = require('crypto') */
-
 import fastify from "fastify";
-import crypto from "node:crypto";
+import { db } from "./src/database/client.ts";
+import { courses } from "./src/database/schema.ts";
 
 const server = fastify({
   logger: {
@@ -16,50 +14,9 @@ const server = fastify({
   },
 });
 
-const courses = [
-  { id: "1", tittle: "Curso de Node.js" },
-  { id: "2", tittle: "Curso de SpringBoot" },
-  { id: "3", tittle: "Curso de React" },
-];
-
-server.get("/courses", (request, reply) => {
-  return reply.send({ courses });
-});
-
-server.get("/courses/:id", (request, reply) => {
-  type Params = {
-    id: string;
-  };
-
-  const params = request.params as Params;
-  const courseId = params.id;
-
-  const course = courses.find((course) => course.id === courseId);
-
-  if (course) {
-    return { course };
-  }
-
-  return reply.status(404).send();
-});
-
-server.post("/courses", (request, reply) => {
-  type Body = {
-    title: string;
-  };
-
-  const courseId = crypto.randomUUID();
-
-  const body = request.body as Body;
-  const courseTitle = body.title;
-
-  if (!courseTitle) {
-    return reply.status(400).send({ message: "Título obrigatório." });
-  }
-
-  courses.push({ id: courseId, tittle: courseTitle });
-
-  return reply.status(201).send({ courseId });
+server.get("/courses", async (request, reply) => {
+  const result = await db.select().from(courses);
+  return reply.send({courses: result});
 });
 
 server.listen({ port: 3333 }).then(() => {
