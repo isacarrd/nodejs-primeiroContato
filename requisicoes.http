@@ -3,7 +3,7 @@ POST http://localhost:3333/courses
 Content-Type: application/json
 
 {
-  "title": "Curso de Docker 2"
+  "title": "Cu"
 }
 
 ###
@@ -12,4 +12,4 @@ GET http://localhost:3333/courses
 
 ###
 
-GET http://localhost:3333/courses/ed08672b-d8cd-473c-b6fd-3b8c9ccb457d
+GET http://localhost:3333/courses/71bf17c1-b56d-4937-b27b-2b8426017eac
